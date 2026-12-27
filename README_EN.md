@@ -1,56 +1,64 @@
-# MY-HapName
+# 🧬MY-Hapname
 
 [中文](README.md) | [English](README_EN.md)
 
-Query and standardize human mtDNA haplogroup nomenclature, with **Mitotree 20260601** and **PhyloTree Build 17.2** built in. Single file, Python 3 only, no other dependencies.
+Query and standardize human mtDNA haplogroup nomenclature, with **Mitotree 20260601** and
+**PhyloTree Build 17.2** built in. Written in Rust: a single executable, no Python, no external data.
 
 ## Install
 
-```bash
-pip install git+https://github.com/Victory-Hugo/S5-MY-Hapname.git
-```
-
-Without pip, download the single file (Linux / macOS / WSL):
+On Linux x86-64 use the prebuilt binary in this repository:
 
 ```bash
-mkdir -p ~/.local/bin && curl -fsSL https://raw.githubusercontent.com/Victory-Hugo/S5-MY-Hapname/main/my_hapname.py -o ~/.local/bin/my_hapname && chmod +x ~/.local/bin/my_hapname
+git clone https://github.com/Victory-Hugo/S5-MY-Hapname.git
+mkdir -p ~/.local/bin && cp S5-MY-Hapname/bin/🧬MY-Hapname ~/.local/bin/
 ```
 
-Windows: download [my_hapname.py](https://raw.githubusercontent.com/Victory-Hugo/S5-MY-Hapname/main/my_hapname.py) and run it with `python my_hapname.py`.
+Elsewhere, build from source (needs a Rust toolchain):
+
+```bash
+cargo build --release      # produces target/release/my-hapname
+cp target/release/my-hapname bin/🧬MY-Hapname
+```
 
 ## Usage
 
 ```bash
-my_hapname --help
+🧬MY-Hapname --help
 ```
-
-Most common examples:
 
 ```bash
-my_hapname trees                          # list embedded trees
-my_hapname lineage H1a1                   # path from root to H1a1
-my_hapname info H1a1                      # level, mutations, macro, etc.
-my_hapname children H1a                   # direct descendants
-my_hapname descendants H1a --depth 2      # descendants within 2 levels
-my_hapname mrca H1a1 H2a                  # most recent common ancestor
-my_hapname find "H1a*"                    # search by name
-my_hapname mutation A235G                 # search by defining mutation
-my_hapname macro M7b1a H1a1 D4a1          # macro-haplogroup (v1 / v2)
-my_hapname by-macro D                     # haplogroups under macro D
-my_hapname newick H1a > H1a.nwk           # export a Newick subtree
-my_hapname -t phylotree17 lineage H1a1    # use PhyloTree Build 17
-my_hapname --json info H1a1               # JSON output
+🧬MY-Hapname trees                         # list embedded trees
+🧬MY-Hapname lineage H1a1                  # path from root to H1a1
+🧬MY-Hapname info H1a1                     # level, mutations, macro, etc.
+🧬MY-Hapname children H1a                  # direct descendants
+🧬MY-Hapname descendants H1a --depth 2     # descendants within 2 levels
+🧬MY-Hapname mrca H1a1 H2a                 # most recent common ancestor
+🧬MY-Hapname find "H1a*"                   # search by name
+🧬MY-Hapname mutation A235G                # search by defining mutation
+🧬MY-Hapname macro M7b1a H1a1 D4a1         # macro-haplogroup (v1 / v2)
+🧬MY-Hapname by-macro D                    # haplogroups under macro D
+🧬MY-Hapname newick H1a > H1a.nwk          # export a Newick subtree
+🧬MY-Hapname -t phylotree17 lineage H1a1   # use PhyloTree Build 17
+🧬MY-Hapname --json info H1a1              # JSON output
 ```
 
-Python:
+Mitotree is the default; switch with `--tree` / `-t` (unique abbreviations work).
+Names are case-insensitive. Global options go before the subcommand.
 
-```python
-from my_hapname import lineage, mrca, macro
+## Rust library
 
-lineage("H1a1")
-mrca("H1a1", "H2a")
-macro("M7b1a")
+```rust
+let tree = my_hapname::tree("mitotree")?;
+tree.lineage("H1a1")?;
+tree.mrca(&["H1a1", "H2a"])?;
+tree.get("M7b1a")?.macro_group(2);
 ```
+
+## Migrating from 1.x (Python)
+
+- The command `my_hapname` is now `🧬MY-Hapname`; subcommands, options and output are unchanged.
+- The Python API is gone: use the Rust library, or `--json` from other languages.
 
 ## License
 

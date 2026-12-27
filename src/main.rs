@@ -15,20 +15,20 @@ const GREEN: &str = "32";
 const MAGENTA: &str = "35";
 const WHITE: &str = "37";
 
-const EXAMPLES: &str = "Most common examples / 常用示例:
-  🧬MY-Hapname trees                          # List embedded trees / 列出内嵌的树
-  🧬MY-Hapname lineage H1a1                   # Path from root to H1a1 / 从根到 H1a1 的上游路径
-  🧬MY-Hapname info H1a1                      # Summary (level, mutations, macro) / 层级、突变、macro 等汇总
-  🧬MY-Hapname children H1a                   # Direct descendants / 直接下游
-  🧬MY-Hapname descendants H1a --depth 2      # Descendants within 2 levels / 两层以内的全部下游
-  🧬MY-Hapname mrca H1a1 H2a                  # Most recent common ancestor / 最近共同祖先
-  🧬MY-Hapname find \"H1a*\"                    # Search by name (wildcard) / 按名称搜索（支持通配符）
-  🧬MY-Hapname mutation A235G                 # Search by defining mutation / 按定义突变搜索
-  🧬MY-Hapname macro M7b1a H1a1 D4a1          # Macro-haplogroup v1/v2, many at once / 一次查多个的 macro 归类
-  🧬MY-Hapname by-macro D                     # Haplogroups under macro D / 反查 macro D 下的单倍群
-  🧬MY-Hapname newick H1a > H1a.nwk           # Export subtree as Newick / 导出 Newick 子树
-  🧬MY-Hapname -t phylotree17 lineage H1a1    # Use PhyloTree Build 17 / 改用 PhyloTree Build 17
-  🧬MY-Hapname --json info H1a1               # JSON output / 以 JSON 输出
+const EXAMPLES: &str = "常用示例:
+  🧬MY-Hapname trees                          # 列出内嵌的树
+  🧬MY-Hapname lineage H1a1                   # 从根到 H1a1 的上游路径
+  🧬MY-Hapname info H1a1                      # 层级、突变、macro 等汇总
+  🧬MY-Hapname children H1a                   # 直接下游
+  🧬MY-Hapname descendants H1a --depth 2      # 两层以内的全部下游
+  🧬MY-Hapname mrca H1a1 H2a                  # 最近共同祖先
+  🧬MY-Hapname find \"H1a*\"                    # 按名称搜索（支持通配符）
+  🧬MY-Hapname mutation A235G                 # 按定义突变搜索
+  🧬MY-Hapname macro M7b1a H1a1 D4a1          # 一次查多个的 macro 归类
+  🧬MY-Hapname by-macro D                     # 反查 macro D 下的单倍群
+  🧬MY-Hapname newick H1a > H1a.nwk           # 导出 Newick 子树
+  🧬MY-Hapname -t phylotree17 lineage H1a1    # 改用 PhyloTree Build 17
+  🧬MY-Hapname --json info H1a1               # 以 JSON 输出
 ";
 
 /// 位置参数的个数。
@@ -66,84 +66,84 @@ fn commands() -> Vec<Command> {
     let flag = |long, short, help| Opt { long, short, value: None, help };
     let value = |long, short, v, help| Opt { long, short, value: Some(v), help };
     let cmd = |name, help, positionals, opts| Command { name, help, positionals, opts };
-    let hg = || vec![pos("haplogroup", One, "Haplogroup name / 单倍群名")];
-    let subtree = || vec![pos("haplogroup", Optional, "Subtree root (default: whole tree) / 子树根（默认整棵树）")];
+    let hg = || vec![pos("haplogroup", One, "单倍群名")];
+    let subtree = || vec![pos("haplogroup", Optional, "子树根（默认整棵树）")];
     let pair = || {
         vec![
-            pos("a", One, "First haplogroup / 第一个单倍群"),
-            pos("b", One, "Second haplogroup / 第二个单倍群"),
+            pos("a", One, "第一个单倍群"),
+            pos("b", One, "第二个单倍群"),
         ]
     };
     vec![
-        cmd("lineage", "Full upstream path from root / 从根到该单倍群的完整上游路径", hg(), vec![]),
-        cmd("ancestors", "All ancestors, nearest first / 全部上游（由近及远）", hg(), vec![]),
-        cmd("parent", "Direct parent / 直接上游", hg(), vec![]),
-        cmd("children", "Direct children / 直接下游", hg(), vec![]),
-        cmd("siblings", "Other haplogroups under the same parent / 同一上游下的其他单倍群", hg(), vec![]),
-        cmd("info", "Summary information / 汇总信息", hg(), vec![]),
+        cmd("lineage", "从根到该单倍群的完整上游路径", hg(), vec![]),
+        cmd("ancestors", "全部上游（由近及远）", hg(), vec![]),
+        cmd("parent", "直接上游", hg(), vec![]),
+        cmd("children", "直接下游", hg(), vec![]),
+        cmd("siblings", "同一上游下的其他单倍群", hg(), vec![]),
+        cmd("info", "汇总信息", hg(), vec![]),
         cmd(
             "macro",
-            "Macro-haplogroup (both v1 and v2) / 所属 macro-haplogroup（同时给出 v1 和 v2）",
-            vec![pos("haplogroups", Many, "One or more haplogroups / 可一次查多个单倍群")],
+            "所属 macro-haplogroup（同时给出 v1 和 v2）",
+            vec![pos("haplogroups", Many, "可一次查多个单倍群")],
             vec![],
         ),
         cmd(
             "by-macro",
-            "Haplogroups under a macro-haplogroup / 反查某个 macro-haplogroup 下的所有单倍群",
-            vec![pos("name", One, "Macro-haplogroup name / macro-haplogroup 名称")],
+            "反查某个 macro-haplogroup 下的所有单倍群",
+            vec![pos("name", One, "macro-haplogroup 名称")],
             vec![],
         ),
         cmd(
             "macro-groups",
-            "List all macro-haplogroups with counts (v1 and v2) / 列出全部 macro-haplogroup 及其单倍群数（v1 与 v2）",
+            "列出全部 macro-haplogroup 及其单倍群数（v1 与 v2）",
             vec![],
             vec![],
         ),
         cmd(
             "descendants",
-            "All descendants / 全部下游",
+            "全部下游",
             hg(),
-            vec![value("--depth", None, "DEPTH", "Limit levels, 1 equals children / 限制层数，1 等价于 children")],
+            vec![value("--depth", None, "DEPTH", "限制层数，1 等价于 children")],
         ),
-        cmd("leaves", "Leaf nodes of the subtree / 子树中的叶节点", subtree(), vec![]),
+        cmd("leaves", "子树中的叶节点", subtree(), vec![]),
         cmd(
             "mrca",
-            "Most recent common ancestor / 最近共同祖先",
-            vec![pos("haplogroups", Many, "Two or more haplogroups / 两个及以上单倍群")],
+            "最近共同祖先",
+            vec![pos("haplogroups", Many, "两个及以上单倍群")],
             vec![],
         ),
-        cmd("path", "Path between two haplogroups via their MRCA / 两者之间经 MRCA 的路径", pair(), vec![]),
-        cmd("distance", "Number of edges between two haplogroups / 两者之间的边数", pair(), vec![]),
+        cmd("path", "两者之间经 MRCA 的路径", pair(), vec![]),
+        cmd("distance", "两者之间的边数", pair(), vec![]),
         cmd(
             "mutations",
-            "Defining mutations / 定义突变",
+            "定义突变",
             hg(),
-            vec![flag("--cumulative", Some("-c"), "All mutations accumulated from the root / 给出自根累积的全部突变")],
+            vec![flag("--cumulative", Some("-c"), "给出自根累积的全部突变")],
         ),
-        cmd("is-descendant", "Whether A is under B / 判断 A 是否在 B 之下", pair(), vec![]),
+        cmd("is-descendant", "判断 A 是否在 B 之下", pair(), vec![]),
         cmd(
             "find",
-            "Search by name / 按名称搜索",
-            vec![pos("pattern", One, "Name pattern, e.g. \"H1a*\" / 名称模式，如 \"H1a*\"")],
+            "按名称搜索",
+            vec![pos("pattern", One, "名称模式，如 \"H1a*\"")],
             vec![
-                flag("--regex", Some("-r"), "Match as regex / 按正则匹配"),
-                value("--limit", Some("-n"), "LIMIT", "Max results, 0 for unlimited (default 50) / 最多输出多少条（默认 50，0 为不限）"),
+                flag("--regex", Some("-r"), "按正则匹配"),
+                value("--limit", Some("-n"), "LIMIT", "最多输出多少条（默认 50，0 为不限）"),
             ],
         ),
         cmd(
             "mutation",
-            "Search haplogroups by defining mutation / 按定义突变搜索单倍群",
-            vec![pos("mutations", Many, "One or more mutations, e.g. A235G / 一个或多个突变，如 A235G")],
-            vec![flag("--any", None, "Match any mutation (default: all) / 命中任一突变即可（默认要求全部命中）")],
+            "按定义突变搜索单倍群",
+            vec![pos("mutations", Many, "一个或多个突变，如 A235G")],
+            vec![flag("--any", None, "命中任一突变即可（默认要求全部命中）")],
         ),
         cmd(
             "newick",
-            "Export a Newick subtree / 导出 Newick 子树",
+            "导出 Newick 子树",
             subtree(),
-            vec![flag("--lengths", None, "Use mutation counts as branch lengths / 以突变个数作为枝长")],
+            vec![flag("--lengths", None, "以突变个数作为枝长")],
         ),
-        cmd("table", "Export as TSV / 导出为 TSV", subtree(), vec![]),
-        cmd("trees", "List embedded trees / 列出内嵌的树", vec![], vec![]),
+        cmd("table", "导出为 TSV", subtree(), vec![]),
+        cmd("trees", "列出内嵌的树", vec![], vec![]),
     ]
 }
 
@@ -168,46 +168,48 @@ fn section(color: bool, title: &str, rows: &[(String, &str, &str)]) -> String {
     if rows.is_empty() {
         return String::new();
     }
-    let width = rows.iter().map(|r| r.0.chars().count()).max().unwrap_or(0);
+    // 汉字在终端占两列
+    let columns = |s: &str| s.chars().map(|c| if c >= '\u{2e80}' { 2 } else { 1 }).sum::<usize>();
+    let width = rows.iter().map(|r| columns(&r.0)).max().unwrap_or(0);
     let mut out = format!("\n{}\n", paint(color, CYAN, title));
     for (name, code, help) in rows {
-        let pad = " ".repeat(width - name.chars().count() + 2);
+        let pad = " ".repeat(width - columns(name) + 2);
         out.push_str(&format!("  {}{pad}{help}\n", paint(color, code, name)));
     }
     out
 }
 
-const HELP_ROW: &str = "Show this help message and exit / 显示帮助";
+const HELP_ROW: &str = "显示帮助";
 
 fn main_help() -> String {
     let color = use_color(io::stdout().is_terminal());
     let mut out = format!(
-        "{} {NAME} [-h] [-V] [--tree TREE] [--json] COMMAND ...\n\n{}\n",
-        paint(color, YELLOW, "usage:"),
+        "{} {NAME} [-h] [-V] [--tree 树名] [--json] 子命令 ...\n\n{}\n",
+        paint(color, YELLOW, "用法:"),
         paint(
             color,
             WHITE,
             &format!(
-                "{NAME} - Query mtDNA phylogenetic trees (embedded: {t}). / mtDNA 系统发育树查询工具（内嵌 {t}）。",
+                "{NAME}：mtDNA 系统发育树查询工具（内嵌 {t}）",
                 t = trees().join(", ")
             )
         ),
     );
     let commands = commands();
     let rows: Vec<_> = commands.iter().map(|c| (c.name.to_string(), MAGENTA, c.help)).collect();
-    out.push_str(&section(color, "commands:", &rows));
+    out.push_str(&section(color, "子命令:", &rows));
     let tree_help = format!(
-        "Tree to use: {} (default {DEFAULT_TREE}); a unique abbreviation works / 使用哪棵树，可用能唯一匹配的简写",
+        "使用哪棵树：{}（默认 {DEFAULT_TREE}），可用能唯一匹配的简写",
         trees().join(" / ")
     );
     out.push_str(&section(
         color,
-        "options:",
+        "选项:",
         &[
             ("-h, --help".into(), GREEN, HELP_ROW),
-            ("-V, --version".into(), GREEN, "Print the version number and exit / 打印版本号后退出"),
-            ("--tree TREE, -t TREE".into(), GREEN, &tree_help),
-            ("--json".into(), GREEN, "Output as JSON / 以 JSON 输出"),
+            ("-V, --version".into(), GREEN, "打印版本号后退出"),
+            ("--tree 树名, -t 树名".into(), GREEN, &tree_help),
+            ("--json".into(), GREEN, "以 JSON 输出"),
         ],
     ));
     out.push_str(&format!("\n{EXAMPLES}"));
@@ -215,7 +217,7 @@ fn main_help() -> String {
 }
 
 fn usage_line(c: &Command, color: bool) -> String {
-    let mut s = format!("{} {NAME} {} [-h]", paint(color, YELLOW, "usage:"), c.name);
+    let mut s = format!("{} {NAME} {} [-h]", paint(color, YELLOW, "用法:"), c.name);
     for o in &c.opts {
         let value = o.value.map_or(String::new(), |v| format!(" {v}"));
         s.push_str(&format!(" [{}{value}]", o.long));
@@ -234,10 +236,10 @@ fn command_help(c: &Command) -> String {
     let color = use_color(io::stdout().is_terminal());
     let mut out = format!("{}\n\n{}\n", usage_line(c, color), paint(color, WHITE, c.help));
     let rows: Vec<_> = c.positionals.iter().map(|p| (p.name.to_string(), MAGENTA, p.help)).collect();
-    out.push_str(&section(color, "positional arguments:", &rows));
+    out.push_str(&section(color, "位置参数:", &rows));
     let mut rows = vec![("-h, --help".to_string(), GREEN, HELP_ROW)];
     rows.extend(c.opts.iter().map(|o| (invocation(o), GREEN, o.help)));
-    out.push_str(&section(color, "options:", &rows));
+    out.push_str(&section(color, "选项:", &rows));
     out
 }
 
@@ -266,7 +268,7 @@ impl Args {
     }
     fn int(&self, name: &str) -> Result<Option<i64>, Usage> {
         self.value(name)
-            .map(|v| v.trim().parse().or_else(|_| usage(format!("argument {name}: invalid int value: '{v}'"))))
+            .map(|v| v.trim().parse().or_else(|_| usage(format!("参数 {name}：无效的整数 '{v}'"))))
             .transpose()
     }
     fn first(&self) -> Option<&str> {
@@ -303,7 +305,7 @@ fn match_option<'a>(opts: &'a [Opt], arg: &str) -> Result<Option<(&'a Opt, Optio
             [] => Ok(None),
             [o] => Ok(Some((o, value))),
             _ => usage(format!(
-                "ambiguous option: {name} could match {}",
+                "选项 {name} 有歧义，可匹配 {}",
                 hits.iter().map(|o| o.long).collect::<Vec<_>>().join(", ")
             )),
         };
@@ -339,7 +341,7 @@ fn parse(argv: &[String]) -> Result<Parsed, Usage> {
             break arg;
         }
         let Some((o, attached)) = match_option(&global, arg)? else {
-            return usage(format!("unrecognized arguments: {arg}"));
+            return usage(format!("无法识别的参数: {arg}"));
         };
         match o.long {
             "--help" => return Ok(Parsed::Print(main_help())),
@@ -347,15 +349,15 @@ fn parse(argv: &[String]) -> Result<Parsed, Usage> {
             "--json" if attached.is_none() => args.json = true,
             "--tree" => match attached.or_else(|| rest.next().filter(|v| !looks_like_option(v)).cloned()) {
                 Some(v) => args.tree = v,
-                None => return usage("argument --tree/-t: expected one argument"),
+                None => return usage("参数 --tree/-t：缺少取值"),
             },
-            _ => return usage(format!("argument {}: ignored explicit argument", o.long)),
+            _ => return usage(format!("参数 {}：不接受取值", o.long)),
         }
     };
     let commands = commands();
     let Some(c) = commands.iter().find(|c| c.name == name) else {
         let names: Vec<String> = commands.iter().map(|c| format!("'{}'", c.name)).collect();
-        return usage(format!("argument COMMAND: invalid choice: '{name}' (choose from {})", names.join(", ")));
+        return usage(format!("无效的子命令 '{name}'（可选: {}）", names.join(", ")));
     };
     args.cmd = c.name;
     let fail = |msg: String| Usage(msg, Some(usage_line(c, false)));
@@ -369,15 +371,15 @@ fn parse(argv: &[String]) -> Result<Parsed, Usage> {
             return Ok(Parsed::Print(command_help(c)));
         } else {
             let Some((o, attached)) = match_option(&c.opts, arg)? else {
-                return Err(fail(format!("unrecognized arguments: {arg}")));
+                return Err(fail(format!("无法识别的参数: {arg}")));
             };
             let value = match (o.value, attached) {
                 (None, None) => String::new(),
-                (None, Some(_)) => return Err(fail(format!("argument {}: ignored explicit argument", o.long))),
+                (None, Some(_)) => return Err(fail(format!("参数 {}：不接受取值", o.long))),
                 (Some(_), Some(v)) => v,
                 (Some(_), None) => match rest.next().filter(|v| !looks_like_option(v)) {
                     Some(v) => v.clone(),
-                    None => return Err(fail(format!("argument {}: expected one argument", o.long))),
+                    None => return Err(fail(format!("参数 {}：缺少取值", o.long))),
                 },
             };
             args.options.push((o.long, value));
@@ -387,11 +389,11 @@ fn parse(argv: &[String]) -> Result<Parsed, Usage> {
         c.positionals.iter().filter(|p| p.arity != Arity::Optional).map(|p| p.name).collect();
     if args.positionals.len() < required.len() {
         let missing = required[args.positionals.len()..].join(", ");
-        return Err(fail(format!("the following arguments are required: {missing}")));
+        return Err(fail(format!("缺少必需的参数: {missing}")));
     }
     if !c.positionals.iter().any(|p| p.arity == Arity::Many) && args.positionals.len() > c.positionals.len() {
         let extra = args.positionals[c.positionals.len()..].join(" ");
-        return Err(fail(format!("unrecognized arguments: {extra}")));
+        return Err(fail(format!("无法识别的参数: {extra}")));
     }
     Ok(Parsed::Run(args))
 }
@@ -499,7 +501,7 @@ fn run(a: &Args, out: &mut dyn Write) -> Result<(), Failure> {
             members.sort_by_cached_key(|h| (t.depth(h).unwrap_or(0), *h));
             if members.is_empty() {
                 return Err(Failure::Query(format!(
-                    "No macro-haplogroup '{hg}' in v1/v2 of {n} / {n} 的 v1/v2 划分中都没有 macro-haplogroup '{hg}'",
+                    "{n} 的 v1/v2 划分中都没有 macro-haplogroup '{hg}'",
                     n = t.name
                 )));
             }
@@ -612,7 +614,7 @@ fn info(t: &Tree, hg: &str, as_json: bool, out: &mut dyn Write) -> Result<(), Fa
 
 fn error_line(message: &str) {
     let color = use_color(io::stderr().is_terminal());
-    let _ = writeln!(io::stderr(), "{}", paint(color, RED, &format!("Error / 错误: {message}")));
+    let _ = writeln!(io::stderr(), "{}", paint(color, RED, &format!("错误: {message}")));
 }
 
 fn execute(argv: &[String]) -> Result<(), Failure> {
@@ -641,8 +643,8 @@ fn main() {
             1
         }
         Err(Failure::Usage(Usage(message, line))) => {
-            let line = line.unwrap_or_else(|| format!("usage: {NAME} [-h] [-V] [--tree TREE] [--json] COMMAND ..."));
-            eprintln!("{line}\n{NAME}: error: {message}");
+            let line = line.unwrap_or_else(|| format!("用法: {NAME} [-h] [-V] [--tree 树名] [--json] 子命令 ..."));
+            eprintln!("{line}\n{NAME}: 错误: {message}");
             2
         }
     };

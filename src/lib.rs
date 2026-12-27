@@ -32,9 +32,9 @@ impl std::fmt::Display for Error {
         match self {
             Error::NotFound { name, tree, suggestions } => {
                 let name = quote(name);
-                write!(f, "Haplogroup {name} not found in {tree} / 单倍群 {name} 不在 {tree} 中")?;
+                write!(f, "单倍群 {name} 不在 {tree} 中")?;
                 if !suggestions.is_empty() {
-                    write!(f, "; did you mean / 是否想查: {}", suggestions.join(", "))?;
+                    write!(f, "；是否想查：{}", suggestions.join(", "))?;
                 }
                 Ok(())
             }
@@ -426,7 +426,7 @@ impl Tree {
     pub fn find(&self, pattern: &str, regex: bool, limit: Option<i64>) -> Result<Vec<&str>> {
         let compile = |p: &str| {
             fancy_regex::Regex::new(p)
-                .map_err(|e| Error::Invalid(format!("Invalid pattern / 无效的匹配模式: {e}")))
+                .map_err(|e| Error::Invalid(format!("无效的匹配模式: {e}")))
         };
         let mut hits: Vec<&str> = if regex {
             let rx = compile(&format!("(?i){pattern}"))?;

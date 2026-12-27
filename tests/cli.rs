@@ -33,7 +33,7 @@ fn trees_and_sizes() {
 fn errors() {
     let (code, _, err) = run(&["lineage", "zzz9"]);
     assert_eq!(code, 1);
-    assert!(err.contains("did you mean / 是否想查: Z"));
+    assert!(err.contains("是否想查：Z"));
     assert_eq!(run(&["find", "[", "--regex"]).0, 1);
     assert_eq!(run(&["parent"]).0, 2);
     assert_eq!(run(&["nonsense"]).0, 2);

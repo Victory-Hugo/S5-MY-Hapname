@@ -57,7 +57,7 @@ tree.get("M7b1a")?.macro_group(2);
 
 ## Migrating from 1.x (Python)
 
-- The command `my_hapname` is now `🧬MY-Hapname`; subcommands, options and output are unchanged.
+- The command `my_hapname` is now `🧬MY-Hapname`; subcommands, options and results are unchanged; help and messages are now in Chinese only.
 - The Python API is gone: use the Rust library, or `--json` from other languages.
 
 ## License

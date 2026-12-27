@@ -68,7 +68,7 @@ my-hapname = { git = "https://github.com/Victory-Hugo/S5-MY-Hapname.git" }
 
 ## 从 1.x（Python 版）迁移
 
-- 命令名由 `my_hapname` 改为 `🧬MY-Hapname`，子命令、参数和输出不变。
+- 命令名由 `my_hapname` 改为 `🧬MY-Hapname`，子命令、参数和结果不变；帮助和提示信息改为纯中文。
 - Python 接口（`from my_hapname import ...`）不再提供，改用上面的 Rust 库或命令行的 `--json`。
 - 无效的正则表达式现在给出错误提示，不再抛出异常堆栈。
 
